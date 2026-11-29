@@ -88,7 +88,7 @@ export default function Process() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="group relative rounded-3xl bg-white/70 border border-line p-6 backdrop-blur-sm hover:bg-white hover:border-accent/30 hover:-translate-y-2 hover:card-shadow-lg transition-all duration-500"
+                className="group relative rounded-3xl bg-white/80 border border-line p-6 hover:bg-white hover:border-accent/30 hover:-translate-y-2 hover:card-shadow-lg transition-all duration-500"
               >
                 <div className="flex items-center justify-between mb-8">
                   {/* Raised badge — a small extruded tile */}

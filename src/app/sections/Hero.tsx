@@ -21,7 +21,7 @@ const chips = [
 
 export default function Hero() {
   return (
-    <section className="relative px-3 sm:px-5 lg:px-8 pt-24 sm:pt-28 pb-4">
+    <section className="relative px-3 sm:px-5 lg:px-8 pt-[5.75rem] sm:pt-24 pb-4">
       <div className="relative overflow-hidden rounded-[2rem] sm:rounded-[2.75rem] bg-accent-panel noise shadow-[0_50px_120px_-50px_rgba(28,38,168,0.55)]">
         {/* Depth: soft highlight, deep glow and a fading blueprint grid */}
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(70%_60%_at_25%_0%,rgba(255,255,255,0.22),transparent)]" />
@@ -31,7 +31,7 @@ export default function Hero() {
           className="absolute inset-0 text-white/[0.07] bg-[linear-gradient(currentColor_1px,transparent_1px),linear-gradient(90deg,currentColor_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_70%_60%_at_60%_40%,black_20%,transparent_75%)] pointer-events-none"
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 pt-12 sm:pt-16 lg:pt-20">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 pt-8 sm:pt-10 lg:pt-12">
           <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-6 lg:gap-4 items-center">
             {/* Copy */}
             <div className="max-w-2xl">
@@ -39,7 +39,7 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
-                className="mb-6"
+                className="mb-5"
               >
                 <Eyebrow tone="dark">Immersive tech studio</Eyebrow>
               </motion.div>
@@ -102,7 +102,7 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.55, duration: 0.7 }}
-                className="mt-10 grid grid-cols-3 max-w-md divide-x divide-white/15 border-t border-white/15 pt-6"
+                className="mt-8 grid grid-cols-3 max-w-md divide-x divide-white/15 border-t border-white/15 pt-6"
               >
                 {stats.map((stat) => (
                   <div key={stat.label} className="px-4 first:pl-0">
@@ -123,7 +123,7 @@ export default function Hero() {
               initial={{ opacity: 0, scale: 0.92 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3, duration: 1.1, ease: [0, 0, 0.2, 1] }}
-              className="relative h-[340px] sm:h-[440px] lg:h-[540px]"
+              className="relative h-[300px] sm:h-[400px] lg:h-[480px]"
             >
               <DynamicHeroScene className="h-full w-full" />
 
@@ -133,7 +133,7 @@ export default function Hero() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: chip.delay, duration: 0.6 }}
-                  className={`absolute ${chip.className} pointer-events-none glass-dark rounded-full px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold text-white shadow-[0_10px_30px_-12px_rgba(10,16,80,0.6)]`}
+                  className={`absolute ${chip.className} pointer-events-none bg-white/15 border border-white/25 rounded-full px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold text-white shadow-[0_10px_30px_-12px_rgba(10,16,80,0.6)]`}
                 >
                   {chip.label}
                 </motion.span>

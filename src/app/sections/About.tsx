@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Eyebrow from "../components/Eyebrow";
+import InViewVideo from "../components/InViewVideo";
 
 const cardVariants = {
   hidden: { opacity: 0, y: 40 },
@@ -53,16 +54,10 @@ export default function About() {
             viewport={{ once: true, margin: "-80px" }}
             className="group relative h-[320px] md:h-[400px] rounded-3xl overflow-hidden card-shadow hover:-translate-y-1.5 hover:card-shadow-lg transition-all duration-500"
           >
-             <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
+            <InViewVideo
+              src="/nursing.mp4"
               className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.05] transition-transform duration-700 ease-out"
-            >
-              <source src="/nursing.mp4" type="video/mp4" />
-            </video>
+            />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0e1233]/85 via-[#0e1233]/10 to-transparent" />
             <p className="absolute bottom-6 left-6 right-6 text-white font-display font-semibold text-lg leading-snug">
               We design immersive experiences that feel intuitive and convert
@@ -79,16 +74,10 @@ export default function About() {
             viewport={{ once: true, margin: "-80px" }}
             className="group relative h-[320px] md:h-[400px] rounded-3xl overflow-hidden card-shadow hover:-translate-y-1.5 hover:card-shadow-lg transition-all duration-500"
           >
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
+            <InViewVideo
+              src="/vid2.mp4"
               className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.05] transition-transform duration-700 ease-out"
-            >
-              <source src="/vid2.mp4" type="video/mp4" />
-            </video>
+            />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0e1233]/85 via-[#0e1233]/10 to-transparent" />
             <p className="absolute bottom-6 left-6 right-6 text-white font-display font-semibold text-lg leading-snug">
               Strategy-led creativity, engineered for the immersive web.

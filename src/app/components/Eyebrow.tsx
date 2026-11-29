@@ -8,7 +8,7 @@ interface EyebrowProps {
 export default function Eyebrow({ children, tone = "light", className = "" }: EyebrowProps) {
   const toneClass =
     tone === "dark"
-      ? "border-white/25 bg-white/10 text-white/85 backdrop-blur-sm"
+      ? "border-white/25 bg-white/10 text-white/85"
       : "border-accent/15 bg-white/70 text-accent";
 
   return (

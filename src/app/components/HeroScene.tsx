@@ -76,7 +76,7 @@ function OrbitRing({
     <group rotation={tilt}>
       <group ref={spin}>
         <mesh>
-          <torusGeometry args={[radius, 0.014, 16, 200]} />
+          <torusGeometry args={[radius, 0.014, 8, 120]} />
           <meshStandardMaterial color={color} metalness={0.9} roughness={0.2} />
         </mesh>
         {/* A bead riding the ring, so its motion reads */}
@@ -123,7 +123,7 @@ function HeroComposition() {
       {/* Liquid core */}
       <Float speed={1.4} rotationIntensity={0.5} floatIntensity={0.8}>
         <mesh scale={1.25}>
-          <icosahedronGeometry args={[1, 32]} />
+          <icosahedronGeometry args={[1, 20]} />
           {/* Iridescent sheen gives the core a holographic, AR/VR feel */}
           <MeshDistortMaterial
             color="#f3f5ff"
@@ -191,7 +191,7 @@ function CtaComposition() {
       <Float speed={1.2} rotationIntensity={0.6} floatIntensity={0.7}>
         <Spinner speed={0.25}>
           <mesh>
-            <torusKnotGeometry args={[0.85, 0.28, 220, 32, 2, 3]} />
+            <torusKnotGeometry args={[0.85, 0.28, 160, 24, 2, 3]} />
             <meshPhysicalMaterial
               color={COLORS.ice}
               roughness={0.08}
@@ -240,6 +240,7 @@ function Lighting() {
 export default function HeroScene({ variant = "hero" }: { variant?: SceneVariant }) {
   const wrapper = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
+  const [scrolling, setScrolling] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -248,6 +249,16 @@ export default function HeroScene({ variant = "hero" }: { variant?: SceneVariant
       pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
     };
     window.addEventListener("pointermove", onMove, { passive: true });
+
+    // Hold the scene still while the page scrolls so the GPU is free to keep
+    // scrolling smooth, then resume shortly after scrolling stops
+    let scrollTimer: ReturnType<typeof setTimeout>;
+    const onScroll = () => {
+      setScrolling(true);
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => setScrolling(false), 150);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     setReducedMotion(motionQuery.matches);
@@ -260,6 +271,8 @@ export default function HeroScene({ variant = "hero" }: { variant?: SceneVariant
 
     return () => {
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("scroll", onScroll);
+      clearTimeout(scrollTimer);
       observer.disconnect();
     };
   }, []);
@@ -268,9 +281,9 @@ export default function HeroScene({ variant = "hero" }: { variant?: SceneVariant
     <div ref={wrapper} className="absolute inset-0">
       <Canvas
         camera={{ position: [0, 0, 6.4], fov: 40 }}
-        dpr={[1, 1.75]}
+        dpr={[1, 1.5]}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-        frameloop={visible && !reducedMotion ? "always" : "demand"}
+        frameloop={visible && !scrolling && !reducedMotion ? "always" : "demand"}
       >
         <Lighting />
         {variant === "hero" ? <HeroComposition /> : <CtaComposition />}

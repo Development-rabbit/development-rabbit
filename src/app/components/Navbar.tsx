@@ -36,7 +36,7 @@ export default function Navbar() {
         <div
           className={`max-w-7xl mx-auto flex items-center justify-between rounded-full pl-5 pr-2 transition-all duration-300 ${
             scrolled
-              ? "glass-strong shadow-[0_14px_40px_-20px_rgba(30,45,160,0.35)] py-2"
+              ? "bg-white/90 border border-line shadow-[0_14px_40px_-20px_rgba(30,45,160,0.35)] py-2"
               : "bg-transparent border border-transparent py-3"
           }`}
         >
@@ -44,7 +44,7 @@ export default function Navbar() {
             <Logo variant="wordmark" theme="light" className="h-9 w-auto" />
           </a>
 
-          <div className="hidden md:flex items-center gap-1 rounded-full bg-white/60 border border-line/80 p-1 backdrop-blur-md">
+          <div className="hidden md:flex items-center gap-1 rounded-full bg-white/70 border border-line/80 p-1">
             {navLinks.map((link) => (
               <a
                 key={link.label}

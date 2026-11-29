@@ -1,14 +1,29 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import type { SceneVariant } from "./HeroScene";
 
-const FloatingWaves = dynamic(() => import("./FloatingWaves"), {
+// WebGL only runs in the browser, so the scene loads after the page renders.
+// The glow placeholder holds the space so nothing shifts when it arrives.
+const HeroScene = dynamic(() => import("./HeroScene"), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-[400px] md:h-[500px] lg:h-[600px] animate-pulse bg-white/5 rounded-3xl" />
+    <div className="absolute inset-0 flex items-center justify-center">
+      <div className="w-48 h-48 rounded-full bg-white/25 blur-3xl animate-pulseGlow" />
+    </div>
   ),
 });
 
-export default function DynamicHeroScene() {
-  return <FloatingWaves />;
+export default function DynamicHeroScene({
+  variant = "hero",
+  className = "",
+}: {
+  variant?: SceneVariant;
+  className?: string;
+}) {
+  return (
+    <div className={`relative ${className}`}>
+      <HeroScene variant={variant} />
+    </div>
+  );
 }

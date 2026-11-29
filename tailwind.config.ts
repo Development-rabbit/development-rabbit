@@ -40,6 +40,7 @@ const config: Config = {
         float: "float 6s ease-in-out infinite",
         "float-slow": "float 10s ease-in-out infinite",
         pulseGlow: "pulseGlow 4s ease-in-out infinite",
+        marquee: "marquee 40s linear infinite",
       },
       keyframes: {
         float: {
@@ -49,6 +50,10 @@ const config: Config = {
         pulseGlow: {
           "0%, 100%": { opacity: "0.5" },
           "50%": { opacity: "1" },
+        },
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
         },
       },
     },

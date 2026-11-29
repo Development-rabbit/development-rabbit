@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Eyebrow from "../components/Eyebrow";
 
 const cardVariants = {
   hidden: { opacity: 0, y: 40 },
@@ -17,15 +18,15 @@ export default function About() {
       <div className="max-w-7xl mx-auto px-5 sm:px-6">
         {/* Statement heading */}
         <div className="grid md:grid-cols-[0.35fr_0.65fr] gap-6 md:gap-12 mb-14 md:mb-20">
-          <motion.span
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6 }}
-            className="text-sm font-semibold tracking-[0.2em] uppercase text-foreground pt-2"
+            className="pt-2"
           >
-            About Us
-          </motion.span>
+            <Eyebrow>About Us</Eyebrow>
+          </motion.div>
           <motion.h2
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -50,7 +51,7 @@ export default function About() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-80px" }}
-            className="group relative h-[320px] md:h-[400px] rounded-3xl overflow-hidden card-shadow"
+            className="group relative h-[320px] md:h-[400px] rounded-3xl overflow-hidden card-shadow hover:-translate-y-1.5 hover:card-shadow-lg transition-all duration-500"
           >
              <video
               autoPlay
@@ -76,7 +77,7 @@ export default function About() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-80px" }}
-            className="group relative h-[320px] md:h-[400px] rounded-3xl overflow-hidden card-shadow"
+            className="group relative h-[320px] md:h-[400px] rounded-3xl overflow-hidden card-shadow hover:-translate-y-1.5 hover:card-shadow-lg transition-all duration-500"
           >
             <video
               autoPlay
@@ -101,22 +102,22 @@ export default function About() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-80px" }}
-            className="relative h-[320px] md:h-[400px] rounded-3xl bg-accent-light border border-line p-8 flex flex-col justify-between card-shadow"
+            className="relative h-[320px] md:h-[400px] rounded-3xl bg-accent-panel noise overflow-hidden p-8 flex flex-col justify-between card-shadow hover:-translate-y-1.5 hover:card-shadow-lg transition-all duration-500"
           >
             <div>
-              <span className="block font-display text-6xl md:text-7xl font-bold text-accent tracking-tight mb-3">
+              <span className="relative block font-display text-6xl md:text-7xl font-bold text-white tracking-tight mb-3">
                 100+
               </span>
-              <p className="text-muted leading-relaxed">
+              <p className="relative text-white/75 leading-relaxed">
                 Products shipped across AR, VR, Agents, Hardware and the web — for
                 industry, healthcare, defence, and education.
               </p>
             </div>
-            <div className="pt-6 border-t border-foreground/10">
-              <span className="block font-display font-semibold text-foreground">
+            <div className="relative pt-6 border-t border-white/20">
+              <span className="block font-display font-semibold text-white">
                 Growth Delivered
               </span>
-              <span className="text-sm text-muted">
+              <span className="text-sm text-white/65">
                 Trusted by 23+ innovative brands
               </span>
             </div>

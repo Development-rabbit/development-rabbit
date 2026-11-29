@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Eyebrow from "./Eyebrow";
 
 interface SectionHeadingProps {
   eyebrow?: string;
@@ -28,9 +29,7 @@ export default function SectionHeading({
       className={`max-w-3xl ${alignClass} mb-16`}
     >
       {eyebrow && (
-        <span className="inline-block mb-4 text-xs font-semibold tracking-[0.2em] uppercase text-accent">
-          {eyebrow}
-        </span>
+        <Eyebrow className="mb-5">{eyebrow}</Eyebrow>
       )}
       <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight">
         {title}{" "}

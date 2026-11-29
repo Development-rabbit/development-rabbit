@@ -14,6 +14,7 @@ import {
   Tags,
 } from "lucide-react";
 import TiltCard from "../components/TiltCard";
+import Eyebrow from "../components/Eyebrow";
 
 function ArMockup() {
   return (
@@ -384,34 +385,32 @@ export default function Services() {
       />
 
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid md:grid-cols-[0.35fr_0.65fr] gap-6 md:gap-12 mb-14 md:mb-16">
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-            className="text-sm font-semibold tracking-[0.2em] uppercase text-foreground pt-2"
-          >
-            What we do
-          </motion.span>
-
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-14 md:mb-16">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.7, delay: 0.1 }}
+            transition={{ duration: 0.7 }}
+            className="max-w-2xl"
           >
-            <h2 className="font-display text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight">
+            <Eyebrow className="mb-5">What we do</Eyebrow>
+            <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight">
               Immersive. Intuitive.{" "}
               <span className="font-serif italic font-normal text-accent">
                 Impactful.
               </span>
             </h2>
-            <p className="mt-4 text-muted leading-relaxed max-w-xl">
-              We craft future-ready digital and growth solutions across
-              technology and business operations.
-            </p>
           </motion.div>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="text-muted leading-relaxed max-w-md lg:text-right"
+          >
+            Eight disciplines under one roof — we craft future-ready digital
+            and growth solutions across technology and business operations.
+          </motion.p>
         </div>
 
         <motion.div
@@ -419,26 +418,34 @@ export default function Services() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid md:grid-cols-3 gap-5 md:gap-6"
+          className="grid sm:grid-cols-2 xl:grid-cols-4 gap-5"
         >
-          {services.map((service) => (
-            <motion.div key={service.title} variants={itemVariants}>
-              <TiltCard>
-                <div className="group bg-surface-light border border-line rounded-3xl p-7 md:p-8 h-full hover:bg-white hover:border-accent/30 hover:card-shadow-lg transition-all duration-300">
-                  <service.Mockup />
-
-                  <div className="flex items-center gap-2 mb-3">
-                    <service.icon size={18} className={service.tint} />
-                    <h3 className="font-display text-2xl font-bold">
-                      {service.title}
-                    </h3>
+          {services.map((service, i) => (
+            <motion.div key={service.title} variants={itemVariants} className="h-full">
+              <TiltCard className="h-full">
+                <div className="spotlight group relative bg-surface-light border border-line rounded-3xl p-6 h-full [transform-style:preserve-3d] hover:bg-white hover:border-accent/30 hover:card-shadow-lg transition-colors duration-300">
+                  {/* Mockup and title sit above the card face for real depth on tilt */}
+                  <div className="[transform:translateZ(40px)]">
+                    <service.Mockup />
                   </div>
 
-                  <p className="text-muted leading-relaxed mb-6">
-                    {service.description}
-                  </p>
+                  <div className="[transform:translateZ(24px)]">
+                    <div className="flex items-center justify-between gap-3 mb-3">
+                      <div className="flex items-center gap-2">
+                        <service.icon size={18} className={`${service.tint} shrink-0`} />
+                        <h3 className="font-display text-xl font-bold leading-tight">
+                          {service.title}
+                        </h3>
+                      </div>
+                      <span className="font-display text-xs font-semibold text-foreground/25">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                    </div>
 
-                  
+                    <p className="text-muted text-[15px] leading-relaxed">
+                      {service.description}
+                    </p>
+                  </div>
                 </div>
               </TiltCard>
             </motion.div>

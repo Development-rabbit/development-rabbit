@@ -25,6 +25,9 @@ export default function TiltCard({ children, className = "" }: TiltCardProps) {
     const yPos = (e.clientY - rect.top) / rect.height - 0.5;
     x.set(xPos);
     y.set(yPos);
+    // Feeds the .spotlight glow that follows the cursor
+    ref.current.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    ref.current.style.setProperty("--my", `${e.clientY - rect.top}px`);
   };
 
   const handleMouseLeave = () => {
@@ -37,7 +40,7 @@ export default function TiltCard({ children, className = "" }: TiltCardProps) {
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+      style={{ rotateX, rotateY, transformPerspective: 1000, transformStyle: "preserve-3d" }}
       className={`${className}`}
     >
       {children}

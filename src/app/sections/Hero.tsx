@@ -1,28 +1,48 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
-import HeroVideoBackground from "../components/HeroVideoBackground";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import DynamicHeroScene from "../components/DynamicHeroScene";
+import Eyebrow from "../components/Eyebrow";
+
+const stats = [
+  { value: "100+", label: "Products shipped" },
+  { value: "23+", label: "Brands trust us" },
+  { value: "8", label: "Core services" },
+];
+
+// Glass labels that float around the 3D sculpture
+const chips = [
+  { label: "AR / VR Experiences", className: "top-[8%] left-[2%] sm:left-[6%]", delay: 0.9 },
+  { label: "AI Agents", className: "top-[18%] right-[2%] sm:right-[4%]", delay: 1.05 },
+  { label: "Data Annotation", className: "bottom-[14%] left-[4%] sm:left-[10%]", delay: 1.2 },
+  { label: "Web & Embedded", className: "bottom-[6%] right-[4%] sm:right-[8%]", delay: 1.35 },
+];
 
 export default function Hero() {
   return (
     <section className="relative px-3 sm:px-5 lg:px-8 pt-24 sm:pt-28 pb-4">
-      <div className="relative overflow-hidden rounded-[2rem] sm:rounded-[2.75rem] noise shadow-[0_50px_120px_-50px_rgba(28,38,168,0.55)]">
-        <HeroVideoBackground />
+      <div className="relative overflow-hidden rounded-[2rem] sm:rounded-[2.75rem] bg-accent-panel noise shadow-[0_50px_120px_-50px_rgba(28,38,168,0.55)]">
+        {/* Depth: soft highlight, deep glow and a fading blueprint grid */}
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(70%_60%_at_25%_0%,rgba(255,255,255,0.22),transparent)]" />
+        <div aria-hidden className="absolute -bottom-40 -right-20 w-[520px] md:w-[720px] h-[520px] md:h-[720px] bg-accent-deep/50 rounded-full blur-[160px] pointer-events-none" />
+        <div
+          aria-hidden
+          className="absolute inset-0 text-white/[0.07] bg-[linear-gradient(currentColor_1px,transparent_1px),linear-gradient(90deg,currentColor_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_70%_60%_at_60%_40%,black_20%,transparent_75%)] pointer-events-none"
+        />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 pt-14 sm:pt-16 lg:pt-20">
-          <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-8 items-center">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 pt-12 sm:pt-16 lg:pt-20">
+          <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-6 lg:gap-4 items-center">
             {/* Copy */}
             <div className="max-w-2xl">
-              {/* <motion.span
+              <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.15, duration: 0.6 }}
-                className="inline-flex items-center gap-3 mb-7 rounded-full border border-white/25 bg-white/10 backdrop-blur-sm px-4 py-1.5 text-[11px] sm:text-xs font-semibold tracking-[0.25em] uppercase text-white/85"
+                transition={{ duration: 0.6 }}
+                className="mb-6"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulseGlow" />
-                AR / VR / Web Development Agency
-              </motion.span> */}
+                <Eyebrow tone="dark">Immersive tech studio</Eyebrow>
+              </motion.div>
 
               <motion.h1
                 initial={{ opacity: 0, y: 40 }}
@@ -71,52 +91,53 @@ export default function Hero() {
                 </a>
                 <a
                   href="#work"
-                  className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 w-full sm:w-auto font-display font-semibold text-sm text-white border border-white/30 bg-white/5 backdrop-blur-sm hover:bg-white/15 hover:-translate-y-0.5 transition-all duration-300"
+                  className="group inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 w-full sm:w-auto font-display font-semibold text-sm text-white border border-white/30 bg-white/5 backdrop-blur-sm hover:bg-white/15 hover:-translate-y-0.5 transition-all duration-300"
                 >
                   View Our Work
-                  <ArrowRight size={18} />
+                  <ArrowUpRight size={17} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </a>
               </motion.div>
+
+              <motion.dl
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.55, duration: 0.7 }}
+                className="mt-10 grid grid-cols-3 max-w-md divide-x divide-white/15 border-t border-white/15 pt-6"
+              >
+                {stats.map((stat) => (
+                  <div key={stat.label} className="px-4 first:pl-0">
+                    <dt className="sr-only">{stat.label}</dt>
+                    <dd className="font-display text-2xl sm:text-3xl font-bold text-white">
+                      {stat.value}
+                    </dd>
+                    <dd className="mt-1 text-[10px] sm:text-[11px] font-medium uppercase tracking-wider text-white/60">
+                      {stat.label}
+                    </dd>
+                  </div>
+                ))}
+              </motion.dl>
             </div>
 
-            {/* Floating card */}
+            {/* 3D sculpture */}
             <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.55, duration: 0.8 }}
-              className="glass-dark rounded-3xl p-6 lg:p-7 w-full max-w-sm lg:justify-self-end animate-float-slow"
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.3, duration: 1.1, ease: [0, 0, 0.2, 1] }}
+              className="relative h-[340px] sm:h-[440px] lg:h-[540px]"
             >
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center">
-                  <Sparkles size={18} className="text-white" />
-                </div>
-                <h3 className="font-display text-lg font-bold text-white">
-                  One-Stop Growth Partner
-                </h3>
-              </div>
-              <p className="text-sm text-white/70 leading-relaxed mb-5">
-                Focus on growing your business. We&apos;ll take care of the technology,
-                visibility and all needs.
-              </p>
-              <div className="flex items-center gap-6 pt-4 border-t border-white/15">
-                <div>
-                  <span className="block font-display text-2xl font-bold text-white">
-                    100+
-                  </span>
-                  <span className="text-[11px] font-medium uppercase tracking-wider text-white/60">
-                    Products shipped
-                  </span>
-                </div>
-                <div className="w-px h-9 bg-white/15" />
-                <div>
-                  <span className="block font-display text-2xl font-bold text-white">
-                    23+
-                  </span>
-                  <span className="text-[11px] font-medium uppercase tracking-wider text-white/60">
-                    Brands trust us
-                  </span>
-                </div>
-              </div>
+              <DynamicHeroScene className="h-full w-full" />
+
+              {chips.map((chip) => (
+                <motion.span
+                  key={chip.label}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: chip.delay, duration: 0.6 }}
+                  className={`absolute ${chip.className} pointer-events-none glass-dark rounded-full px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold text-white shadow-[0_10px_30px_-12px_rgba(10,16,80,0.6)]`}
+                >
+                  {chip.label}
+                </motion.span>
+              ))}
             </motion.div>
           </div>
 
@@ -126,19 +147,19 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7, duration: 1, ease: [0, 0, 0.2, 1] }}
             aria-hidden
-            className="select-none pointer-events-none text-center mt-8 sm:mt-10"
+            className="select-none pointer-events-none text-center mt-6 sm:mt-8"
           >
             {/* Mobile: stacks into two lines */}
-<span className="block sm:hidden font-instrument font-bold leading-[0.8] tracking-[-0.04em] text-[clamp(2.5rem,12vw,3.5rem)] bg-gradient-to-b from-white via-white to-white/60 bg-clip-text text-transparent translate-y-[14%]">
-  DEVELOPMENT
-  <br />
-  RABBIT
-</span>
+            <span className="block sm:hidden font-instrument font-bold leading-[0.8] tracking-[-0.04em] text-[clamp(2rem,10.5vw,3.5rem)] bg-gradient-to-b from-white via-white to-white/60 bg-clip-text text-transparent translate-y-[14%]">
+              DEVELOPMENT
+              <br />
+              RABBIT
+            </span>
 
-{/* Desktop and up: stays on one line */}
-<span className="hidden sm:inline-block whitespace-nowrap font-instrument font-bold leading-[0.8] tracking-[-0.04em] text-[clamp(2.25rem,9vw,6.5rem)] bg-gradient-to-b from-white via-white to-white/60 bg-clip-text text-transparent translate-y-[14%]">
-  DEVELOPMENT RABBIT
-</span>
+            {/* Desktop and up: stays on one line */}
+            <span className="hidden sm:inline-block whitespace-nowrap font-instrument font-bold leading-[0.8] tracking-[-0.04em] text-[clamp(2.25rem,9vw,6.5rem)] bg-gradient-to-b from-white via-white to-white/60 bg-clip-text text-transparent translate-y-[14%]">
+              DEVELOPMENT RABBIT
+            </span>
           </motion.div>
         </div>
       </div>

@@ -14,6 +14,12 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
 body {
   color: var(--foreground);
   background: var(--background);
@@ -69,6 +75,26 @@ body {
 
   .glow-accent {
     box-shadow: 0 12px 40px rgba(46, 75, 239, 0.35);
+  }
+
+  /* Soft accent glow that follows the cursor (position set by TiltCard) */
+  .spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(46, 75, 239, 0.1),
+      transparent 45%
+    );
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+
+  .spotlight:hover::after {
+    opacity: 1;
   }
 
   .noise {

@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { projects, type Project } from "../data/projects";
+import Eyebrow from "../components/Eyebrow";
 
 // How many times the row's cards repeat back-to-back. More copies = more
 // buffer, so the strip never runs dry on very wide monitors before it loops.
@@ -108,10 +109,8 @@ export default function Work() {
             transition={{ duration: 0.7 }}
             className="max-w-xl"
           >
-            <span className="inline-block mb-4 text-xs font-semibold tracking-[0.2em] uppercase text-muted">
-              Our Work
-            </span>
-            <h2 className="font-display text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight">
+            <Eyebrow className="mb-5">Our Work</Eyebrow>
+            <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight">
               Experiences that speak for{" "}
               <span className="text-gradient">themselves.</span>
             </h2>

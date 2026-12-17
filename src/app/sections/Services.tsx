@@ -1,20 +1,29 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Box,
   Glasses,
   Globe,
   Sparkles,
   Bot,
-  Cpu,
   Lightbulb,
   TrendingUp,
   SearchCheck,
   Tags,
+  Magnet,
+  UserPlus,
+  ArrowUpRight,
+  ArrowRight,
+  X,
+  type LucideIcon,
 } from "lucide-react";
 import TiltCard from "../components/TiltCard";
 import Eyebrow from "../components/Eyebrow";
+import { projects } from "../data/projects";
+import type { ServiceId } from "../data/services";
 
 function ArMockup() {
   return (
@@ -150,35 +159,35 @@ function DataAnnotationMockup() {
   );
 }
 
-function EmbeddedMockup() {
+function LeadGenMockup() {
   return (
-    <div className="relative h-40 mb-6 rounded-2xl bg-gradient-to-br from-slate-700 via-slate-600 to-lime-500 border border-line overflow-hidden shadow-inner">
-      {/* circuit-board grid texture */}
-      <div className="absolute inset-0 text-white/10 bg-[linear-gradient(currentColor_1px,transparent_1px),linear-gradient(90deg,currentColor_1px,transparent_1px)] [background-size:14px_14px]" />
+    <div className="relative h-40 mb-6 rounded-2xl bg-accent-panel border border-line overflow-hidden shadow-inner">
+      {/* dot-grid texture */}
+      <div className="absolute inset-0 text-white/20 bg-[radial-gradient(currentColor_1px,transparent_1px)] [background-size:18px_18px]" />
 
       {/* mesh glow blobs */}
-      <div className="absolute -top-8 left-6 w-24 h-24 rounded-full bg-lime-300/30 blur-2xl" />
-      <div className="absolute -bottom-8 -right-6 w-28 h-28 rounded-full bg-slate-900/40 blur-2xl" />
+      <div className="absolute -top-8 -left-6 w-28 h-28 rounded-full bg-white/25 blur-2xl" />
+      <div className="absolute -bottom-8 -right-6 w-28 h-28 rounded-full bg-accent-deep/50 blur-2xl" />
 
-      {/* circuit trace lines */}
-      <span className="absolute top-9 left-7 w-8 h-px bg-lime-300/50" />
-      <span className="absolute top-9 left-16 w-px h-6 bg-lime-300/50" />
-      <span className="absolute bottom-9 right-7 w-8 h-px bg-lime-300/50" />
+      {/* funnel: wide traffic narrowing to qualified leads */}
+      <div className="absolute inset-y-0 left-6 flex flex-col justify-center gap-1.5">
+        <span className="h-2.5 w-24 rounded-full bg-white/35" />
+        <span className="h-2.5 w-[4.5rem] rounded-full bg-white/55 ml-3" />
+        <span className="h-2.5 w-12 rounded-full bg-white/80 ml-6" />
+        <span className="h-2.5 w-6 rounded-full bg-white ml-9" />
+      </div>
 
-      <div className="absolute inset-0 flex items-center justify-center transition-transform duration-500 group-hover:-translate-y-1">
-        <div className="absolute w-14 h-14 rounded-xl bg-white/30 blur-lg" />
-        <div className="relative w-14 h-14 rounded-xl bg-white shadow-lg border border-line flex items-center justify-center rotate-6">
-          <Cpu size={24} className="text-slate-600" />
+      <div className="absolute inset-y-0 right-10 flex items-center transition-transform duration-500 group-hover:-translate-y-1">
+        <div className="absolute w-14 h-14 rounded-xl bg-white/40 blur-lg" />
+        <div className="relative w-14 h-14 rounded-xl bg-white shadow-lg border border-line flex items-center justify-center -rotate-6">
+          <Magnet size={24} className="text-accent" />
         </div>
       </div>
 
       <div className="absolute -bottom-2 -right-2 bg-white/95 backdrop-blur-sm rounded-xl shadow-md border border-line px-3 py-1.5 flex items-center gap-1.5 -rotate-3 transition-transform duration-500 group-hover:rotate-0">
-        <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-lime-500 opacity-75" />
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-lime-600" />
-        </span>
+        <UserPlus size={12} className="text-accent" />
         <span className="text-[10px] font-semibold text-foreground">
-          Low Power
+          New Lead
         </span>
       </div>
     </div>
@@ -282,56 +291,45 @@ function OptimizationMockup() {
   );
 }
 
-const services = [
+type Service = {
+  id: ServiceId;
+  icon: LucideIcon;
+  title: string;
+  description: string;
+  Mockup: () => JSX.Element;
+  tint: string;
+};
+
+const services: Service[] = [
   {
-    icon: Box,
-    title: "AR Development",
+    id: "lead-generation",
+    icon: Magnet,
+    title: "Lead Generation",
     description:
-      "Augmented experiences that connect your brand with the real world.",
-    Mockup: ArMockup,
-    tint: "text-blue-600",
+      "Campaigns, funnels, and landing pages that turn attention into qualified enquiries.",
+    Mockup: LeadGenMockup,
+    tint: "text-accent",
   },
   {
-    icon: Glasses,
-    title: "VR Development",
-    description:
-      "Virtual experiences that immerse, engage, and leave a lasting impact.",
-    Mockup: VrMockup,
-    tint: "text-violet-600",
-  },
-  {
+    id: "ai-automations",
     icon: Bot,
-    title: "AI Agent Development",
+    title: "AI Automations",
     description:
-      "Intelligent agents that automate workflows and act on your behalf.",
+      "AI agents and automated workflows that take repetitive work off your team's plate.",
     Mockup: AiAgentMockup,
     tint: "text-orange-600",
   },
   {
-    icon: Tags,
-    title: "Data Annotation & Labelling",
+    id: "seo-geo",
+    icon: SearchCheck,
+    title: "SEO & GEO",
     description:
-      "Accurately labelled image, video, text, and audio data — with quality checks — to train reliable AI and machine learning models.",
-    Mockup: DataAnnotationMockup,
-    tint: "text-rose-600",
+      "Search and generative-engine optimisation so the right people — and AI assistants — find you.",
+    Mockup: OptimizationMockup,
+    tint: "text-teal-600",
   },
   {
-    icon: Cpu,
-    title: "Embedded Systems",
-    description:
-      "Reliable firmware and hardware integration for connected devices.",
-    Mockup: EmbeddedMockup,
-    tint: "text-slate-600",
-  },
-  {
-    icon: Lightbulb,
-    title: "Software Consultancy",
-    description:
-      "Strategic guidance and architecture to help you build the right thing.",
-    Mockup: ConsultancyMockup,
-    tint: "text-indigo-600",
-  },
-  {
+    id: "web",
     icon: Globe,
     title: "Web Development",
     description:
@@ -340,12 +338,40 @@ const services = [
     tint: "text-emerald-600",
   },
   {
-    icon: SearchCheck,
-    title: "SEO, GEO & Optimization",
+    id: "ar",
+    icon: Box,
+    title: "AR Development",
     description:
-      "Search, AI discovery, and conversion optimizations that help the right people find you.",
-    Mockup: OptimizationMockup,
-    tint: "text-teal-600",
+      "Augmented experiences that connect your brand with the real world.",
+    Mockup: ArMockup,
+    tint: "text-blue-600",
+  },
+  {
+    id: "vr",
+    icon: Glasses,
+    title: "VR Development",
+    description:
+      "Virtual experiences that immerse, engage, and leave a lasting impact.",
+    Mockup: VrMockup,
+    tint: "text-violet-600",
+  },
+  {
+    id: "data-annotation",
+    icon: Tags,
+    title: "Data Annotation & Labelling",
+    description:
+      "Accurately labelled image, video, text, and audio data — with quality checks — to train reliable AI and machine learning models.",
+    Mockup: DataAnnotationMockup,
+    tint: "text-rose-600",
+  },
+  {
+    id: "consultancy",
+    icon: Lightbulb,
+    title: "Software Consultancy",
+    description:
+      "Strategic guidance and architecture to help you build the right thing.",
+    Mockup: ConsultancyMockup,
+    tint: "text-indigo-600",
   },
 ];
 
@@ -368,6 +394,10 @@ const itemVariants = {
 };
 
 export default function Services() {
+  const [active, setActive] = useState<Service | null>(null);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
   return (
     <section id="services" className="relative py-24 md:py-32 overflow-hidden">
       {/* Dot-grid texture, faded out at the edges */}
@@ -421,15 +451,20 @@ export default function Services() {
           className="grid sm:grid-cols-2 xl:grid-cols-4 gap-5"
         >
           {services.map((service, i) => (
-            <motion.div key={service.title} variants={itemVariants} className="h-full">
+            <motion.div key={service.id} variants={itemVariants} className="h-full">
               <TiltCard className="h-full">
-                <div className="spotlight group relative bg-surface-light border border-line rounded-3xl p-6 h-full [transform-style:preserve-3d] hover:bg-white hover:border-accent/30 hover:card-shadow-lg transition-colors duration-300">
+                <button
+                  type="button"
+                  onClick={() => setActive(service)}
+                  aria-haspopup="dialog"
+                  className="spotlight group relative flex flex-col w-full text-left bg-surface-light border border-line rounded-3xl p-6 h-full [transform-style:preserve-3d] hover:bg-white hover:border-accent/30 hover:card-shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 transition-colors duration-300"
+                >
                   {/* Mockup and title sit above the card face for real depth on tilt */}
-                  <div className="[transform:translateZ(40px)]">
+                  <div className="w-full [transform:translateZ(40px)]">
                     <service.Mockup />
                   </div>
 
-                  <div className="[transform:translateZ(24px)]">
+                  <div className="flex flex-1 flex-col w-full [transform:translateZ(24px)]">
                     <div className="flex items-center justify-between gap-3 mb-3">
                       <div className="flex items-center gap-2">
                         <service.icon size={18} className={`${service.tint} shrink-0`} />
@@ -445,13 +480,172 @@ export default function Services() {
                     <p className="text-muted text-[15px] leading-relaxed">
                       {service.description}
                     </p>
+
+                    <span className="mt-auto pt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
+                      View products
+                      <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                    </span>
                   </div>
-                </div>
+                </button>
               </TiltCard>
             </motion.div>
           ))}
         </motion.div>
       </div>
+
+      {/* Portalled to <body> so it always sits above the fixed navbar */}
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {active && (
+              <ProductsDialog service={active} onClose={() => setActive(null)} />
+            )}
+          </AnimatePresence>,
+          document.body,
+        )}
     </section>
+  );
+}
+function ProductsDialog({
+  service,
+  onClose,
+}: {
+  service: Service;
+  onClose: () => void;
+}) {
+  // Products built with this service come first, then the rest of the portfolio
+  const related = projects.filter((p) => p.services.includes(service.id));
+  const others = projects.filter((p) => !p.services.includes(service.id));
+  const list = [...related, ...others];
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const { overflow } = document.body.style;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = overflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [onClose]);
+
+  return (
+    <motion.div
+      className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-6"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+    >
+      <button
+        type="button"
+        aria-label="Close"
+        onClick={onClose}
+        className="absolute inset-0 bg-[rgba(14,18,51,0.6)] cursor-default"
+      />
+
+      <motion.div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="products-dialog-title"
+        initial={{ opacity: 0, y: 40, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 30, scale: 0.98 }}
+        transition={{ duration: 0.3, ease: "easeOut" }}
+        className="relative w-full sm:max-w-4xl max-h-[88vh] flex flex-col rounded-t-[2rem] sm:rounded-[2rem] bg-background border border-line card-shadow-lg overflow-hidden"
+      >
+        {/* Header in the hero's blue */}
+        <div className="relative shrink-0 bg-accent-panel px-6 sm:px-8 py-6">
+          <div
+            aria-hidden
+            className="absolute inset-0 text-white/[0.08] bg-[linear-gradient(currentColor_1px,transparent_1px),linear-gradient(90deg,currentColor_1px,transparent_1px)] [background-size:28px_28px]"
+          />
+          <div className="relative flex items-start gap-4 pr-10">
+            <div className="w-12 h-12 shrink-0 rounded-xl bg-white flex items-center justify-center text-accent shadow-[0_10px_30px_-12px_rgba(10,16,80,0.6)]">
+              <service.icon size={20} />
+            </div>
+            <div>
+              <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-white/70 mb-1">
+                Our products
+              </span>
+              <h3
+                id="products-dialog-title"
+                className="font-display text-2xl font-bold leading-tight text-white"
+              >
+                {service.title}
+              </h3>
+              <p className="mt-1.5 text-sm text-white/75 max-w-xl">
+                {service.description}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/15 border border-white/25 flex items-center justify-center text-white hover:bg-white hover:text-accent transition-colors"
+          >
+            <X size={18} />
+          </button>
+        </div>
+
+        <div className="overflow-y-auto overscroll-contain p-4 sm:p-6">
+          <ul className="grid sm:grid-cols-2 gap-4">
+            {list.map((project) => {
+              const isRelated = project.services.includes(service.id);
+              return (
+                <li key={project.title}>
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group/item flex gap-4 items-center rounded-2xl bg-white border border-line p-2.5 hover:border-accent/30 hover:card-shadow transition-all"
+                  >
+                    <div className="w-28 sm:w-32 aspect-[1000/542] shrink-0 overflow-hidden rounded-xl bg-accent-light">
+                      <img
+                        src={project.image}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover object-top group-hover/item:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <h4 className="font-display font-bold leading-tight">
+                          {project.title}
+                        </h4>
+                        {isRelated && (
+                          <span className="shrink-0 rounded-full bg-accent text-white px-2 py-0.5 text-[10px] font-semibold">
+                            Related
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-xs text-muted mt-0.5 truncate">
+                        {project.category}
+                      </p>
+                    </div>
+                    <ArrowUpRight
+                      size={18}
+                      className="shrink-0 mr-1 text-muted group-hover/item:text-accent group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5 transition-all"
+                    />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="mt-5 flex justify-center">
+            <a
+              href="/projects/"
+              className="inline-flex items-center gap-2 rounded-full bg-accent text-white px-5 py-2.5 text-sm font-semibold hover:bg-accent-deep transition-colors"
+            >
+              View all projects
+              <ArrowRight size={15} />
+            </a>
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
   );
 }

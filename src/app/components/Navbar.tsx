@@ -7,6 +7,7 @@ import Logo from "./Logo";
 
 const navLinks = [
   { label: "Work", href: "#work" },
+  { label: "Case Studies", href: "#case-studies" },
   { label: "Services", href: "#services" },
   { label: "About", href: "#about" },
   { label: "Process", href: "#process" },

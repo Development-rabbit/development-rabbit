@@ -24,8 +24,8 @@ const channels = [
   },
   {
     icon: MapPin,
-    label: "Business Address",
-    value: "Muslim Bazar, Giridih, Jharkhand – 815301, India",
+    label: "Kolkata Office",
+    value: "MB406, Sector V, Salt Lake, Kolkata, West Bengal – 700091, India",
     href: null,
   },
   {
@@ -47,7 +47,7 @@ export default function ContactPage() {
     <LegalPage
       eyebrow="Get in touch"
       title="Contact Us"
-      lastUpdated="15 October 2026"
+      lastUpdated="17 December 2026"
     >
       <p>
         We&apos;d love to hear from you — whether it&apos;s a project inquiry,

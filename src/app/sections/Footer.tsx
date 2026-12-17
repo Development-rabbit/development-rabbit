@@ -1,5 +1,6 @@
 "use client";
 
+import { MapPin } from "lucide-react";
 import Logo from "../components/Logo";
 
 const footerLinks: Record<string, { label: string; href: string }[]> = {
@@ -50,6 +51,10 @@ export default function Footer() {
             >
               support@developmentrabbit.com
             </a>
+            <p className="mt-4 flex items-start gap-2 text-sm text-muted max-w-xs leading-relaxed">
+              <MapPin size={16} className="mt-0.5 shrink-0 text-accent" />
+              MB406, Sector V, Salt Lake, Kolkata, West Bengal – 700091
+            </p>
           </div>
 
           {Object.entries(footerLinks).map(([title, links]) => (
